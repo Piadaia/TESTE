@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Uma movimentação financeira (receita ou despesa).",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string", "description": "Descrição da transação." },
+        "amount": { "type": "number", "description": "Valor em Euros." },
+        "type": { "type": "string", "enum": ["income", "expense"], "description": "Se é entrada ou saída." },
+        "category": { "type": "string", "description": "Categoria da transação." },
+        "date": { "type": "string", "format": "date", "description": "Data da transação (YYYY-MM-DD)." },
+        "isFixed": { "type": "boolean", "description": "Se é um gasto fixo mensal." },
+        "userId": { "type": "string", "description": "ID do proprietário da transação." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Data de criação no sistema." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Data da última atualização." }
+      },
+      "required": ["description", "amount", "type", "category", "date"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Configurações e perfil do usuário.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "notificationPrefs": {
+          "type": "object",
+          "properties": {
+            "fixedExpensesEnabled": { "type": "boolean" },
+            "budgetAlertsEnabled": { "type": "boolean" },
+            "dailySummaryEnabled": { "type": "boolean" },
+            "alertThreshold": { "type": "integer" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/families/{familyId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Lista de transações compartilhadas de uma família."
+    },
+    "/families/{familyId}/settings/preferences": {
+      "schema": "UserProfile",
+      "description": "Preferências e notificações da família."
+    }
+  }
+}
